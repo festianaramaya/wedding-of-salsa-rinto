@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=3.0, user-scalable=yes" />
+  <title>Rinto & Salsa - Undangan Pernikahan</title>
+  
+  <!-- Google Fonts: Caveat & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom CSS terpisah -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="locked">
+
+  <!-- PANEL KIRI KHUSUS LAPTOP / DESKTOP -->
+  <aside class="desktop-left-banner">
+    <img src="assets/photo/belakang potrait.jpg" alt="Rinto & Salsa" class="desktop-banner-img">
+    <div class="desktop-banner-overlay">
+      <p class="banner-label">THE WEDDING OF</p>
+      <h1 class="banner-couple script-title">Rinto &amp; Salsa</h1>
+      <p class="banner-quote">
+        “Dari sekian banyak waktu yang terus berjalan, hari ini adalah detik yang paling kami nantikan untuk memulai selamanya bersama.”
+      </p>
+    </div>
+  </aside>
+
+  <!-- Background Audio -->
+  <audio id="bgMusic" preload="auto">
+    <source src="assets/audio/berapa kali 109.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Dynamic Fixed Background Layer (Video Jernih di Cover -> Video Blur saat Digulir) -->
+    <div class="bg-slideshow" id="bgSlideshow">
+      <div class="bg-video-layer" id="bgVideoLayer">
+        <video id="bgVideo" class="bg-video" autoplay muted loop playsinline preload="auto">
+          <source src="assets/video/video.mp4" type="video/mp4">
+        </video>
+        <div class="bg-video-overlay"></div>
+      </div>
+    
+      <!-- Layer Foto Bawaan Dinonaktifkan agar Tetap Memakai Video Sendiri
+      <div class="bg-photo-layer" id="bgPhotoLayer">
+        <div class="bg-slide active" style="background-image: url('https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1080&auto=format&fit=crop');"></div>
+        <div class="bg-slide" style="background-image: url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=1080&auto=format&fit=crop');"></div>
+        <div class="bg-slide" style="background-image: url('https://images.unsplash.com/photo-1606800052052-a08af7148866?q=80&w=1080&auto=format&fit=crop');"></div>
+        <div class="bg-slide" style="background-image: url('https://images.unsplash.com/photo-1583939003579-730e3918a45a?q=80&w=1080&auto=format&fit=crop');"></div>
+        <div class="bg-overlay"></div>
+      </div>
+      -->
+    </div>
+
+  <!-- Main Mobile Container -->
+  <main class="mobile-wrapper">
+
+    <!-- ==================== COVER / HERO SECTION ==================== -->
+    <section id="cover" class="section-full cover-section">
+      <div class="cover-top">
+        <p class="script-subtitle">The Wedding of</p>
+      </div>
+
+      <div class="cover-bottom">
+        <h1 class="script-title">Rinto &amp; Salsa</h1>
+        <button id="openInvitationBtn" class="btn-outline pill-btn">
+          Buka Undangan
+        </button>
+        <p class="scroll-hint hidden" id="scrollHint">Gulir ke bawah untuk menjelajahi</p>
+      </div>
+    </section>
+
+    <!-- ==================== CONTENT WRAPPER (Muncul setelah dibuka) ==================== -->
+    <div id="invitationContent" class="invitation-content">
+
+      <!-- SECTION 1: INTRO & QUOTE (Tanpa lazy load agar langsung muncul saat dibuka) -->
+      <section class="full-bleed-stack">
+        <div class="photo-card-full">
+          <img src="assets/photo/kaca potrait.jpg" alt="Foto Pasangan" decoding="async">
+          <div class="card-overlay-text">
+            <h2 class="script-heading">Hai, <span class="guest-name-display">Tamu Undangan</span></h2>
+            <div class="bottom-caption">
+              <p class="script-small">Dua hati, satu tujuan, dan sebuah janji<br>untuk berjalan bersama selamanya.</p>
+              <!-- <h3 class="script-large">di Hari Istimewa</h3> -->
+            </div>
+          </div>
+        </div>
+      
+        <div class="photo-card-full">
+          <img src="assets/photo/sender potrait.jpg" alt="Kutipan Pasangan" decoding="async">
+          <div class="card-overlay-text">
+            <div class="top-quote">
+              <p class="quote-verse">“Dan segala sesuatu Kami jadikan berpasang-pasangan, supaya kamu mengingat kebesaran Allah.”</p>
+              <p class="quote-surah">QS. Adz-Dzariyat: 49</p>
+            </div>
+
+            <div class="bottom-couple-title">
+              <h2 class="script-title reveal">Rinto &amp; Salsa</h2>
+              <p class="script-subtitle reveal" style="transition-delay: 0.15s;">#SalToTheMoon</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: THE GROOM & THE BRIDE -->
+      <section class="section-padded">
+        <!-- The Groom -->
+        <div class="profile-card">
+          <img src="assets/photo/footer wajah.jpg" alt="Mempelai Pria" class="focus-groom" loading="lazy" decoding="async">
+          <div class="profile-gradient"></div>
+          <span class="role-label script-medium">Mempelai Pria</span>
+          <div class="profile-info">
+            <h2 class="script-name">Rinto</h2>
+            <p class="full-name">Muhammad Rintohadi Prawiro</p>
+            <p class="parents-name">Putra dari Alm. Bapak Muhammad Toha<br>&amp; Ibu Hendrik Mulyanti</p>
+            <a href="https://www.instagram.com/rintoprawiro/" target="_blank" class="ig-badge">
+              <i data-lucide="instagram"></i> @rintoprawiro
+            </a>
+          </div>
+        </div>
+
+        <!-- The Bride -->
+        <div class="profile-card mt-24 left-align">
+          <img src="assets/photo/footer wajah.jpg" alt="Mempelai Wanita" class="focus-bride" loading="lazy" decoding="async">
+          <div class="profile-gradient"></div>
+          <span class="role-label script-medium">Mempelai Wanita</span>
+          <div class="profile-info">
+            <h2 class="script-name">Salsa</h2>
+            <p class="full-name">Salsabilla Fadya Wahyu Febianti</p>
+            <p class="parents-name">Putri dari Bapak Gendut Nyuhariono<br>&amp; Ibu Tririn Wahyuni</p>
+            <a href="https://www.instagram.com/salsafebi/" target="_blank" class="ig-badge">
+              <i data-lucide="instagram"></i> @salsafebi
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: SAVE THE DATE & EVENTS -->
+      <section id="events" class="section-padded text-center">
+        <i data-lucide="calendar" class="section-icon"></i>
+        <h2 class="script-section-title">Simpan Tanggal</h2>
+        <p class="date-subtitle">Minggu, 20 Desember 2026</p>
+
+        <p class="save-date-quote">
+          “Dari sekian banyak waktu yang terus berjalan, hari ini adalah detik yang paling kami nantikan untuk memulai selamanya bersama.”
+        </p>
+
+        <!-- Countdown Timer -->
+        <div class="countdown-grid" id="countdown">
+          <div class="time-box">
+            <span id="days" class="script-num">00</span>
+            <small>hari</small>
+          </div>
+          <div class="time-box">
+            <span id="hours" class="script-num">00</span>
+            <small>jam</small>
+          </div>
+          <div class="time-box">
+            <span id="mins" class="script-num">00</span>
+            <small>menit</small>
+          </div>
+          <div class="time-box">
+            <span id="secs" class="script-num">00</span>
+            <small>detik</small>
+          </div>
+        </div>
+
+        <button id="saveDateBtn" class="btn-outline pill-btn small-btn mt-12">
+          <i data-lucide="calendar-plus"></i> Simpan Tanggal
+        </button>
+
+        <!-- Event 1: Resepsi -->
+        <div class="event-block">
+          <i data-lucide="heart-handshake" class="section-icon"></i>
+          <h3 class="script-event-title">Resepsi</h3>
+          <p class="event-date">Minggu, 20 Desember 2026<br>13.00-15.00 WIB</p>
+          <p class="event-venue">Rumah Mempelai Wanita</p>
+          <p class="event-address">Jl. Mawar 1 No 2 RT 01 RW 02 Desa Jatipasar, Kecamatan Trowulan (Bidan Tririn),<br>Kabupaten Mojokerto, Jawa Timur 61362</p>
+          <a href="https://maps.app.goo.gl/Bi8TeXyDKMhY9Ctc8" target="_blank" class="btn-outline pill-btn small-btn mt-12">Lihat Peta</a>
+        </div>
+      </section>
+
+      <!-- SECTION 4: OUR GALLERY (ZIG-ZAG / STAGGERED MASONRY) -->
+      <section id="gallery" class="section-padded text-center">
+        <i data-lucide="image" class="section-icon"></i>
+        <h2 class="script-section-title">Cerita dalam bingkai</h2>
+
+        <div class="gallery-masonry">
+          <!-- 1. FOTO LANDSCAPE ATAS: SLIDER / CAROUSEL BANYAK FOTO -->
+          <div class="gallery-carousel span-2" id="galleryCarousel">
+            <div class="carousel-track" id="carouselTrack">
+              <img src="assets/photo/belakang lans 2.jpg" alt="Slide 1" loading="lazy" decoding="async" onclick="openLightbox(this.src)">
+              <!-- <img src="assets/photo/belakang lans.jpg" alt="Slide 2" loading="lazy" decoding="async" onclick="openLightbox(this.src)"> -->
+              <img src="assets/photo/jendela belakang lans.jpg" alt="Slide 3" loading="lazy" decoding="async" onclick="openLightbox(this.src)">
+              <!-- <img src="assets/photo/depan lans.jpg" alt="Slide 4" loading="lazy" decoding="async" onclick="openLightbox(this.src)"> -->
+            </div>
+
+            <!-- Tombol Next & Prev -->
+            <button type="button" class="carousel-btn prev" id="prevSlideBtn" aria-label="Foto Sebelumnya">
+              <i data-lucide="chevron-left"></i>
+            </button>
+            <button type="button" class="carousel-btn next" id="nextSlideBtn" aria-label="Foto Berikutnya">
+              <i data-lucide="chevron-right"></i>
+            </button>
+
+            <!-- Indikator Titik -->
+            <div class="carousel-dots" id="carouselDots"></div>
+          </div>
+
+          <!-- 2. KOLOM KIRI (Tinggi -> Pendek) -->
+          <div class="masonry-col">
+            <div class="gallery-item tall">
+              <img src="assets/photo/belakang potrait.jpg" alt="Galeri 2" loading="lazy" decoding="async" onclick="openLightbox(this.src)">
+            </div>
+            <div class="gallery-item short">
+              <img src="assets/photo/tutup mata lans.jpg" alt="Galeri 4" loading="lazy" decoding="async" onclick="openLightbox(this.src)">
+            </div>
+            <div class="gallery-item tall">
+              <img src="assets/photo/lampu lans.jpg" alt="Galeri 2" loading="lazy" decoding="async" onclick="openLightbox(this.src)">
+            </div>
+            <div class="gallery-item short">
+              <img src="assets/photo/malam tembok.jpg" alt="Galeri 4" loading="lazy" decoding="async" onclick="openLightbox(this.src)">
+            </div>
+          </div>
+
+          <!-- 3. KOLOM KANAN (Pendek -> Tinggi, sehingga zig-zag!) -->
+          <div class="masonry-col">
+            <div class="gallery-item short">
+              <img src="assets/photo/jendela potrait.jpg" alt="Galeri 3" loading="lazy" decoding="async" onclick="openLightbox(this.src)">
+            </div>
+            <div class="gallery-item tall">
+              <img src="assets/photo/belakang potrait 2.jpg" alt="Galeri 5" loading="lazy" decoding="async" onclick="openLightbox(this.src)">
+            </div>
+            <div class="gallery-item short">
+              <img src="assets/photo/bunga lans.jpg" alt="Galeri 3" loading="lazy" decoding="async" onclick="openLightbox(this.src)">
+            </div>
+            <div class="gallery-item tall">
+              <img src="assets/photo/bunga potrait 2.jpg" alt="Galeri 5" loading="lazy" decoding="async" onclick="openLightbox(this.src)">
+            </div>
+          </div>
+
+          <!-- 4. FOTO LEBAR PALING BAWAH -->
+          <div class="gallery-item span-2 wide-bottom">
+            <img src="assets/photo/dari atas.jpg" alt="Galeri 6" loading="lazy" decoding="async" onclick="openLightbox(this.src)">
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: LOVE STORY -->
+      <section class="section-padded">
+        <div class="text-center mb-24">
+          <i data-lucide="heart" class="section-icon"></i>
+          <p class="small-muted">Setiap cinta memiliki awal...</p>
+          <h2 class="script-section-title">Kisah kami Selamanya</h2>
+        </div>
+
+        <div class="story-timeline">
+          <div class="story-item left">
+            <h4 class="script-story-title">Sebuah Awal yang Tak Terduga (2023)</h4>
+            <p>Berawal dari sebuah ketidaksengajaan, kami dipertemukan tanpa pernah tahu ke mana pertemuan ini akan membawa kami. Siapa sangka, seseorang yang awalnya hanya hadir sebagai kebetulan kelak menjadi bagian penting dalam hidup kami.</p>
+          </div>
+
+          <div class="story-item right">
+            <h4 class="script-story-title">Awal Sebuah Kedekatan (2024)</h4>
+            <p>Berada di tempat kerja yang sama memberi kami kesempatan untuk saling mengenal lebih dekat. Dari, hal-hal sederhana, perlahan tumbuh rasa nyaman yang menjadi awal dari cerita kami.</p>
+          </div>
+
+          <div class="story-item left">
+            <h4 class="script-story-title">Memilih untuk Bersama (2025)</h4>
+            <p>Di antara banyak hal yang belum pasti, kami memilih untuk saling meyakinkan dan menetapkan hati. Bukan sekadar tentang bersama, tetapi tentang dua orang yang bersedia saling menjaga dan memperjuangkan.</p>
+          </div>
+
+          <div class="story-item right">
+            <h4 class="script-story-title">Kisah Kami Selamanya (2026)</h4>
+            <p>Dengan keyakinan yang telah tumbuh, kami memutuskan untuk melangkah menuju masa depan yang sama. Disaksikan keluarga besar dalam suasana haru dan penuh kebahagiaan, menjadi awal dari perjalanan baru yang ingin kami lalui bersama</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: RSVP & WISHES -->
+      <section id="rsvp" class="section-padded">
+        <div class="text-center mb-24">
+          <i data-lucide="mail-open" class="section-icon"></i>
+          <h2 class="script-section-title">Konfirmasi Kehadiran &amp; Ucapan</h2>
+          <p class="small-muted">"Merupakan suatu kebahagiaan bagi kami apabila Anda berkenan hadir dan memberikan doa restu di hari istimewa ini."</p>
+        </div>
+
+        <form id="rsvpForm" class="rsvp-form">
+          <div class="form-group">
+            <label>Nama Lengkap Anda</label>
+            <input type="text" id="rsvpName" class="input-underline" value="Tamu Undangan" readonly required>
+          </div>
+
+          <div class="form-group">
+            <label>Apakah Anda akan hadir?</label>
+            <div class="radio-group">
+              <label class="radio-card">
+                <input type="radio" name="attendance" value="Hadir dengan Sukacita" checked>
+                <span>Hadir dengan Sukacita</span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="attendance" value="Maaf, Berhalangan Hadir">
+                <span>Maaf, Berhalangan Hadir</span>
+              </label>
+              <!-- <label class="radio-card">
+                <input type="radio" name="attendance" value="Masih Ragu">
+                <span>Masih Ragu</span>
+              </label> -->
+            </div>
+          </div>
+
+          <!-- <div class="form-group">
+            <label>Jumlah Tamu</label>
+            <select id="guestCount" class="input-box">
+              <option value="1">1 Orang</option>
+              <option value="2" selected>2 Orang</option>
+              <option value="3">3 Orang</option>
+              <option value="4">4 Orang</option>
+            </select>
+          </div> -->
+
+          <div class="form-group">
+            <div class="label-row">
+              <label>Ucapan Hangat &amp; Doa Restu Anda</label>
+              <span id="charCount" class="char-counter">0/500</span>
+            </div>
+            <textarea id="rsvpMessage" class="input-box" rows="3" maxlength="500" placeholder="Tuliskan doa dan kata-kata indah Anda di sini..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn-outline pill-btn full-width">
+            Konfirmasi Kehadiran &amp; Kirim Ucapan
+          </button>
+        </form>
+
+        <!-- Wishes List -->
+        <div class="wishes-container mt-32">
+          <h3 class="script-medium text-center mb-16">Ucapan dari Sahabat &amp; Keluarga Terkasih</h3>
+          <div id="wishesList" class="wishes-list">
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 9: WEDDING GIFT -->
+      <section id="gift" class="section-padded text-center">
+        <i data-lucide="gift" class="section-icon"></i>
+        <h2 class="script-section-title">Hadiah Pernikahan</h2>
+        <p class="small-muted mb-24">"Kehadiran serta doa restu Anda merupakan kado terindah dalam memulai lembaran baru kami. Namun, apabila memberi merupakan ungkapan tanda kasih, Anda dapat mengirimkannya melalui tautan di bawah ini."</p>
+
+        <!-- Tombol Pemicu Buka/Tutup -->
+        <button type="button" id="toggleGiftBtn" class="btn-outline pill-btn small-btn">
+          <i data-lucide="gift"></i> <span id="toggleGiftText">Kirim Tanda Kasih</span>
+        </button>
+
+        <!-- Konten Rekening & Hadiah Fisik (Tersembunyi di Awal) -->
+        <div id="giftContentWrapper" class="gift-collapsible">
+          <div class="gift-inner">
+            <div class="bank-selector mt-24">
+              <!-- Kartu 1: BRI -->
+              <div class="bank-card">
+                <div class="bank-info" style="flex: 1;">
+                  <strong>Bank Rakyat Indonesia (BRI)</strong>
+                  <p class="account-num">371701021421534</p>
+                  <span>a.n. Salsabilla Fadya</span>
+                </div>
+                <button type="button" class="btn-outline pill-btn small-btn" onclick="copyDirectAccount('371701021421534', this)">
+                  <i data-lucide="copy"></i> Salin
+                </button>
+              </div>
+
+              <!-- Kartu 2: Mandiri -->
+              <div class="bank-card">
+                <div class="bank-info" style="flex: 1;">
+                  <strong>Bank Mandiri</strong>
+                  <p class="account-num">1420019537462</p>
+                  <span>a.n. Salsabilla Fadya</span>
+                </div>
+                <button type="button" class="btn-outline pill-btn small-btn" onclick="copyDirectAccount('1420019537462', this)">
+                  <i data-lucide="copy"></i> Salin
+                </button>
+              </div>
+            </div>
+            </div>
+
+            <div class="physical-gift mt-32">
+              <h4 class="gift-subtitle">Kirim Hadiah Fisik</h4>
+              <p class="small-muted">Jika Anda ingin mengirimkan hadiah fisik, mohon konfirmasi terlebih dahulu dengan menghubungi kontak berikut</p>
+              <a href="https://wa.me/6285117214353" target="_blank" class="btn-outline pill-btn small-btn mt-12">
+                <i data-lucide="message-circle"></i> WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="footer-section">
+        <div class="footer-photo">
+          <img src="assets/photo/footer kaki.jpg" alt="Foto Penutup" loading="lazy" decoding="async">
+          <div class="footer-overlay">
+            <h2 class="script-title">Rinto &amp; Salsa</h2>
+            <div class="social-links">
+              <a href="https://www.instagram.com/archive_warfam/" target="_blank" aria-label="Instagram">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+              </a>
+              <a href="#"><i data-lucide="music-2"></i></a>
+            </div>
+            <p class="created-by">CREATED WITH LOVE BY WO AMATIR</p>
+            <p class="copyright">&copy; 2026 All Right Reserved</p>
+          </div>
+        </div>
+      </footer>
+
+    </div>
+  </main>
+
+  <!-- FLOATING BOTTOM CONTROLS -->
+  <div class="floating-controls" id="floatingControls">
+    <div class="left-controls">
+      <button type="button" class="circle-btn" id="menuToggleBtn" title="Menu">
+        <i data-lucide="menu"></i>
+      </button>
+      <button type="button" class="circle-btn" id="musicToggleBtn" title="Putar/Jeda Musik">
+        <i data-lucide="play" id="musicIcon"></i>
+      </button>
+      <button type="button" class="lang-btn" id="langToggleBtn">
+        <i data-lucide="globe"></i> <span id="langText">ID</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- QUICK NAVIGATION DRAWER -->
+  <div class="nav-drawer" id="navDrawer">
+    <a href="#cover" onclick="toggleDrawer()">Sampul</a>
+    <a href="#events" onclick="toggleDrawer()">Acara</a>
+    <a href="#gallery" onclick="toggleDrawer()">Galeri</a>
+    <a href="#rsvp" onclick="toggleDrawer()">Konfirmasi &amp; Ucapan</a>
+    <a href="#gift" onclick="toggleDrawer()">Hadiah Pernikahan</a>
+  </div>
+
+  <!-- LIGHTBOX MODAL FOR GALLERY -->
+  <div class="modal" id="lightboxModal" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="Pratinjau">
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="toast">Tersalin ke papan klip!</div>
+
+  <!-- Custom JS terpisah -->
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generator Link Tamu - Rinto & Salsa</title>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background-color: #0d0d0d;
+      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      padding: 24px 16px 60px;
+      display: flex;
+      justify-content: center;
+    }
+    .container {
+      width: 100%;
+      max-width: 680px;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    header h1 {
+      font-family: 'Caveat', cursive;
+      font-size: 2.8rem;
+      font-weight: 600;
+    }
+    header p {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.7);
+      margin-top: 4px;
+    }
+    .card {
+      background: #171717;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 8px;
+      color: rgba(255, 255, 255, 0.9);
+    }
+    .hint {
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.55);
+      margin-bottom: 8px;
+    }
+    input[type="text"], textarea {
+      width: 100%;
+      background: #0f0f0f;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 10px;
+      padding: 12px;
+      color: #fff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.85rem;
+      outline: none;
+      margin-bottom: 16px;
+    }
+    input[type="text"]:focus, textarea:focus {
+      border-color: #ffffff;
+    }
+    textarea {
+      resize: vertical;
+      line-height: 1.5;
+    }
+    .btn-primary {
+      width: 100%;
+      background: #ffffff;
+      color: #0d0d0d;
+      border: none;
+      border-radius: 999px;
+      padding: 13px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .btn-primary:hover {
+      opacity: 0.9;
+    }
+    .result-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .guest-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .guest-item {
+      background: #171717;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .guest-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .guest-name {
+      font-weight: 600;
+      font-size: 0.98rem;
+    }
+    .guest-num {
+      font-size: 0.75rem;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 3px 9px;
+      border-radius: 999px;
+      color: rgba(255, 255, 255, 0.8);
+    }
+    .guest-url {
+      font-size: 0.78rem;
+      color: #93c5fd;
+      word-break: break-all;
+      background: #0f0f0f;
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+    .action-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-sm {
+      flex: 1;
+      min-width: 110px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: transparent;
+      color: #fff;
+      text-align: center;
+      text-decoration: none;
+    }
+    .btn-sm:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+    .btn-wa {
+      background: #16a34a;
+      border-color: #16a34a;
+      color: #fff;
+    }
+    .btn-wa:hover {
+      background: #15803d;
+    }
+    .toast {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: #ffffff;
+      color: #111;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 100;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>Guest Link Generator</h1>
+      <p>Buat ratusan link undangan & pesan WhatsApp otomatis dalam sekali klik</p>
+    </header>
+
+    <div class="card">
+      <label for="baseUrl">1. Link Utama Undangan Anda</label>
+      <p class="hint">Sudah otomatis diarahkan ke domain Netlify terbaru Anda.</p>
+      <input type="text" id="baseUrl" value="https://rinto-salsa-cinta-terakhir.netlify.app" placeholder="https://rinto-salsa-cinta-terakhir.netlify.app">
+
+      <label for="guestNames">2. Daftar Nama Tamu (1 Nama per Baris)</label>
+      <p class="hint">Bisa langsung copy-paste 300 nama sekaligus dari Excel atau Google Sheets ke kotak ini:</p>
+      <textarea id="guestNames" rows="7" placeholder="Budi Santoso & Keluarga&#10;Dimas & Nadia&#10;Siti Aminah, S.Kom&#10;Keluarga Besar Bapak Hendra"></textarea>
+
+      <label for="waTemplate">3. Template Kata Pengantar WhatsApp</label>
+      <p class="hint">Gunakan <strong>[NAMA]</strong> untuk nama tamu dan <strong>[LINK]</strong> untuk posisi link undangan otomatis.</p>
+      <textarea id="waTemplate" rows="9">Kepada Yth.
+Bapak/Ibu/Saudara/i *[NAMA]*
+
+Tanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberikan doa restu pada acara pernikahan kami:
+
+*Rinto & Salsa*
+
+Info lengkap acara & konfirmasi kehadiran (RSVP) dapat diakses melalui tautan berikut:
+[LINK]
+
+Merupakan suatu kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan untuk hadir dan memberikan doa restu.
+
+Kami yang berbahagia
+Keluarga Kedua Mempelai
+
+Mohon maaf perihal undangan hanya dibagikan melalui pesan ini.</textarea>
+
+      <button class="btn-primary" onclick="generateLinks()">Generate Daftar Link Tamu</button>
+    </div>
+
+    <div id="resultSection" style="display: none;">
+      <div class="result-header">
+        <h3>Hasil Link Tamu (<span id="totalCount">0</span>)</h3>
+        <button class="btn-sm" style="flex: unset;" onclick="copyAllLinks()">Copy Semua Link Saja</button>
+      </div>
+      <div class="guest-list" id="guestList"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Berhasil disalin!</div>
+
+  <script>
+    const DEFAULT_URL = 'https://rinto-salsa-cinta-terakhir.netlify.app';
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const isLocal = window.location.hostname === '127.0.0.1' ||
+                      window.location.hostname === 'localhost' ||
+                      window.location.protocol === 'file:';
+      document.getElementById('baseUrl').value = isLocal ? DEFAULT_URL : window.location.origin;
+    });
+
+    let generatedItems = [];
+
+    function generateLinks() {
+      let baseUrl = document.getElementById('baseUrl').value.trim();
+      const rawNames = document.getElementById('guestNames').value;
+      const template = document.getElementById('waTemplate').value;
+
+      if (!baseUrl) {
+        showToast('Isi link utama undangan terlebih dahulu!');
+        return;
+      }
+
+      // Bersihkan query string & garis miring berlebih di akhir URL
+      baseUrl = baseUrl.split('?')[0].replace(/\/+$/, '');
+
+      const names = rawNames
+        .split('\n')
+        .map(name => name.trim())
+        .filter(name => name.length > 0);
+
+      if (names.length === 0) {
+        showToast('Masukkan minimal 1 nama tamu!');
+        return;
+      }
+
+      generatedItems = [];
+      const guestListEl = document.getElementById('guestList');
+      guestListEl.innerHTML = '';
+
+      names.forEach((name, index) => {
+        const encodedName = encodeURIComponent(name);
+        const fullLink = `${baseUrl}/?to=${encodedName}`;
+        const waMessage = template
+          .replace(/\[NAMA\]/g, name)
+          .replace(/\[LINK\]/g, fullLink);
+
+        generatedItems.push({ name, fullLink, waMessage });
+
+        const itemDiv = document.createElement('div');
+        itemDiv.className = 'guest-item';
+        itemDiv.innerHTML = `
+          <div class="guest-top">
+            <span class="guest-name">${escapeHTML(name)}</span>
+            <span class="guest-num">#${index + 1}</span>
+          </div>
+          <div class="guest-url">${escapeHTML(fullLink)}</div>
+          <div class="action-row">
+            <button class="btn-sm" onclick="copyText(${index}, 'link')">Copy Link</button>
+            <button class="btn-sm" onclick="copyText(${index}, 'wa')">Copy Pesan WA</button>
+            <a class="btn-sm btn-wa" href="https://api.whatsapp.com/send?text=${encodeURIComponent(waMessage)}" target="_blank">Kirim ke WA</a>
+            <a class="btn-sm" href="${escapeHTML(fullLink)}" target="_blank">Buka Undangan</a>
+          </div>
+        `;
+        guestListEl.appendChild(itemDiv);
+      });
+
+      document.getElementById('totalCount').textContent = names.length;
+      document.getElementById('resultSection').style.display = 'block';
+      showToast(`${names.length} link tamu berhasil dibuat!`);
+    }
+
+    function copyText(index, type) {
+      const item = generatedItems[index];
+      const textToCopy = type === 'link' ? item.fullLink : item.waMessage;
+      navigator.clipboard.writeText(textToCopy).then(() => {
+        showToast(type === 'link' ? `Link ${item.name} disalin!` : `Pesan WA untuk ${item.name} disalin!`);
+      });
+    }
+
+    function copyAllLinks() {
+      const allText = generatedItems.map(item => `${item.name} : ${item.fullLink}`).join('\n');
+      navigator.clipboard.writeText(allText).then(() => {
+        showToast('Semua daftar nama & link berhasil disalin!');
+      });
+    }
+
+    function escapeHTML(str) {
+      return str.replace(/[&<>'"]/g, tag => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+      }[tag]));
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+  </script>
+</body>
+</html>

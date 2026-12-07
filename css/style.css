@@ -1,0 +1,1350 @@
+/* ==================== LOAD FONT THE SEASONS ONLINE ==================== */
+/* @import url('https://fonts.cdnfonts.com/css/the-seasons'); */
+
+/* Terapkan pada tulisan "Hai, Tamu Undangan" */
+/* .script-heading {
+  font-family: 'The Seasons', serif !important;
+  font-weight: 400 !important;
+  font-size: 2.2rem !important;
+  letter-spacing: 0.5px;
+  line-height: 1.2 !important;
+}  */
+
+/* ==================== VARIABLES & RESET ==================== */
+:root {
+  --bg-dark: #0c0c0c;
+  --text-light: #ffffff;
+  --text-muted: rgba(255, 255, 255, 0.78);
+  --border-light: rgba(255, 255, 255, 0.42);
+  --glass-bg: rgba(18, 18, 18, 0.65);
+  --accent-red: #e63946;
+  --font-script: 'Caveat', cursive;
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+html, body {
+  width: 100%;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: #050505;
+  color: var(--text-light);
+  font-family: var(--font-sans);
+  display: flex;
+  justify-content: center;
+}
+
+body.locked {
+  overflow: hidden;
+  height: 100vh;
+}
+
+/* ==================== FIXED CINEMATIC BACKGROUND (VIDEO JERNIH -> VIDEO BLUR TERUS MENERUS) ==================== */
+.bg-slideshow {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 0;
+  overflow: hidden;
+  clip-path: inset(0);
+  background-color: #0c0c0c;
+  pointer-events: none;
+}
+
+.bg-video-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.bg-video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(1.02);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 1;
+  filter: blur(0px) brightness(0.92);
+  transition: filter 0.8s ease, transform 0.8s ease;
+}
+
+.bg-slideshow.scrolled .bg-video {
+  opacity: 1;
+  filter: blur(14px) brightness(0.5);
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+.bg-video-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.35) 0%,
+    rgba(0, 0, 0, 0.2) 45%,
+    rgba(0, 0, 0, 0.82) 100%
+  );
+  transition: background 0.6s ease;
+}
+
+.bg-slideshow.scrolled .bg-video-overlay {
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.mobile-wrapper {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: 480px;
+  min-height: 100vh;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.9);
+}
+
+/* ==================== TYPOGRAPHY ==================== */
+.script-title {
+  font-family: var(--font-script);
+  font-size: 3.7rem;
+  font-weight: 600;
+  line-height: 1.05;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+}
+
+.script-subtitle {
+  font-family: var(--font-script);
+  font-size: 1.9rem;
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.script-section-title {
+  font-family: var(--font-script);
+  font-size: 2.9rem;
+  font-weight: 600;
+  line-height: 1.1;
+  margin-bottom: 10px;
+}
+
+.script-heading {
+  font-family: var(--font-script);
+  font-size: 2.5rem;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+.script-large {
+  font-family: var(--font-script);
+  font-size: 3.5rem;
+  line-height: 1;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+.script-medium {
+  font-family: var(--font-script);
+  font-size: 2rem;
+}
+
+.script-small {
+  font-family: var(--font-script);
+  font-size: 1.55rem;
+  line-height: 1.25;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.script-quote {
+  font-family: var(--font-script);
+  font-size: 1.8rem;
+  line-height: 1.3;
+  text-align: center;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+.script-title-card {
+  font-family: var(--font-script);
+  font-size: 2.9rem;
+  text-align: center;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+.script-name {
+  font-family: var(--font-script);
+  font-size: 3.2rem;
+  line-height: 1;
+}
+
+.script-event-title {
+  font-family: var(--font-script);
+  font-size: 2.65rem;
+  margin: 10px 0;
+}
+
+.script-story-title {
+  font-family: var(--font-script);
+  font-size: 1.85rem;
+  margin-bottom: 6px;
+}
+
+.script-num {
+  font-family: var(--font-script);
+  font-size: 2.9rem;
+  display: block;
+  line-height: 1;
+}
+
+.subtitle {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 400;
+}
+
+.small-muted {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  font-weight: 300;
+}
+
+.tracking-title {
+  font-size: 1.3rem;
+  letter-spacing: 3.5px;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+.date-subtitle {
+  font-size: 1.05rem;
+  font-weight: 400;
+  margin-top: 4px;
+}
+
+/* ==================== BUTTONS ==================== */
+.btn-outline {
+  background: rgba(20, 20, 20, 0.45);
+  backdrop-filter: blur(8px);
+  color: var(--text-light);
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  padding: 13px 34px;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-outline:hover {
+  background: var(--text-light);
+  color: var(--bg-dark);
+}
+
+.pill-btn {
+  border-radius: 999px;
+}
+
+.small-btn {
+  padding: 10px 26px;
+  font-size: 0.9rem;
+}
+
+.full-width {
+  width: 100%;
+}
+
+/* ==================== COVER SECTION (FIX LAYAR HP) ==================== */
+.cover-section {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+  padding: 48px 24px 125px;
+  box-sizing: border-box;
+}
+
+.cover-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.scroll-hint {
+  font-size: 0.82rem;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.9);
+  margin-top: 4px;
+  animation: bounce 2s infinite;
+}
+
+.hidden {
+  display: none;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+
+/* ==================== SECTIONS & PHOTO CARDS ==================== */
+.invitation-content {
+  padding-bottom: 0;
+  scroll-margin-top: 0px;
+}
+
+.full-bleed-stack,
+.section-full-photos {
+  padding: 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.photo-card-full {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 15.5; /* Sedikit lebih panjang dari 9/14, tetap proporsional */
+  height: auto;
+  max-height: 86vh; /* Naik sedikit dari 82vh agar lebih jenjang di HP */
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+}
+
+.card-overlay-text {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.42), transparent 38%, transparent 58%, rgba(0,0,0,0.82));
+  padding: 28px 18px 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+}
+
+.photo-card-full img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.section-padded {
+  padding: 52px 22px;
+}
+
+.text-center { text-align: center; }
+.mt-12 { margin-top: 12px; }
+.mt-16 { margin-top: 16px; }
+.mt-24 { margin-top: 24px; }
+.mt-32 { margin-top: 32px; }
+.mb-16 { margin-bottom: 16px; }
+.mb-24 { margin-bottom: 24px; }
+
+.section-icon {
+  width: 28px;
+  height: 28px;
+  stroke-width: 1.6;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* Profile Cards (Groom & Bride) */
+.profile-card {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  height: 520px;
+}
+
+.profile-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-card img.focus-groom {
+  object-fit: cover;
+  object-position: 33% 45%;
+  transform: scale(1.22);
+  transform-origin: 28% 50%;
+}
+
+.profile-card img.focus-bride {
+  object-fit: cover;
+  object-position: 67% 45%;
+  transform: scale(1.22);
+  transform-origin: 72% 50%;
+}
+
+.profile-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.35), transparent 45%, rgba(0,0,0,0.9));
+}
+
+.role-label {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+}
+
+.profile-info {
+  position: absolute;
+  bottom: 24px;
+  right: 20px;
+  left: 20px;
+  text-align: right;
+}
+
+.profile-card.left-align .profile-info {
+  text-align: left;
+  bottom: 24px;
+}
+
+.full-name {
+  font-size: 0.95rem;
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+.parents-name {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 6px;
+  line-height: 1.45;
+}
+
+.ig-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 7px 15px;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.8rem;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.ig-badge i { width: 14px; height: 14px; }
+
+/* Countdown */
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 30px 0 42px;
+}
+
+.time-box small {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Events */
+.event-block {
+  margin-top: 48px;
+  padding-top: 24px;
+}
+
+.event-date {
+  font-size: 0.96rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.event-venue {
+  font-size: 1.12rem;
+  font-weight: 600;
+  margin-top: 14px;
+}
+
+.event-address {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.82);
+  line-height: 1.5;
+  margin-top: 6px;
+}
+
+/* Gallery Masonry (Zig-Zag Staggered) */
+.gallery-masonry {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 16px;
+  align-items: stretch;
+}
+
+.masonry-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gallery-masonry .gallery-item {
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #161616;
+  cursor: pointer;
+}
+
+.gallery-masonry .gallery-item.tall {
+  height: 260px;
+}
+
+.gallery-masonry .gallery-item.short {
+  height: 170px;
+}
+
+.gallery-masonry .gallery-item.span-2,
+.gallery-masonry .gallery-carousel.span-2 {
+  grid-column: span 2;
+}
+
+.gallery-masonry .gallery-item.wide-bottom {
+  height: 220px;
+}
+
+.gallery-masonry .gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.06);
+}
+
+/* Gallery Top Landscape Carousel */
+.gallery-carousel {
+  position: relative;
+  grid-column: span 2;
+  height: 240px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #111;
+}
+
+.carousel-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.45s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.carousel-track img {
+  min-width: 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(15, 15, 15, 0.65);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 5;
+  transition: background 0.25s ease;
+}
+
+.carousel-btn:hover {
+  background: rgba(255, 255, 255, 0.9);
+  color: #111111;
+}
+
+.carousel-btn.prev { left: 10px; }
+.carousel-btn.next { right: 10px; }
+.carousel-btn i { width: 18px; height: 18px; }
+
+.carousel-dots {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  z-index: 5;
+  background: rgba(0, 0, 0, 0.45);
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+
+.carousel-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.carousel-dot.active {
+  background: #ffffff;
+  width: 18px;
+  border-radius: 999px;
+}
+
+/* Story Timeline */
+.story-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.story-item {
+  max-width: 88%;
+}
+
+.story-item.left {
+  align-self: flex-start;
+  text-align: left;
+}
+
+.story-item.right {
+  align-self: flex-end;
+  text-align: right;
+}
+
+.story-item p {
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* RSVP Form */
+.rsvp-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 500;
+  margin-bottom: 8px;
+  color: #ffffff;
+}
+
+.input-underline {
+  width: 100%;
+  background: rgba(15, 15, 15, 0.65);
+  backdrop-filter: blur(10px);
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  border-radius: 12px;
+  padding: 12px 14px;
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  outline: none;
+}
+
+.input-underline[readonly] {
+  color: rgba(255, 255, 255, 0.9);
+  border-style: dashed;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.input-box {
+  width: 100%;
+  background: rgba(15, 15, 15, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(255, 255, 255, 0.48);
+  border-radius: 12px;
+  padding: 13px 14px;
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  outline: none;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+.input-box::placeholder {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.input-box option {
+  background: #141414;
+  color: #fff;
+}
+
+.radio-group, .checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.radio-card, .check-card {
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 15px;
+  border: 1.5px solid rgba(255, 255, 255, 0.48);
+  border-radius: 12px;
+  background: rgba(15, 15, 15, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  margin-bottom: 0 !important;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.radio-card:hover, .check-card:hover {
+  background: rgba(30, 30, 30, 0.82);
+  border-color: #ffffff;
+}
+
+.radio-card input, .check-card input {
+  accent-color: var(--accent-red);
+  width: 17px;
+  height: 17px;
+}
+
+.label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.char-counter {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* Wishes List */
+.wishes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: 360px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.wish-item {
+  background: rgba(15, 15, 15, 0.65);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.wish-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  margin-bottom: 6px;
+}
+
+.wish-header span {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.wish-item p {
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Wedding Gift & Collapsible */
+.gift-collapsible {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.55s ease, opacity 0.4s ease;
+}
+
+.gift-collapsible.open {
+  max-height: 850px;
+  opacity: 1;
+}
+
+.gift-collapsible.open .bank-selector,
+.gift-collapsible.open .physical-gift {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.bank-selector {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+}
+
+.bank-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  border-radius: 14px;
+  background: rgba(15, 15, 15, 0.7);
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  transition: border-color 0.3s;
+}
+
+.bank-card.active {
+  border-color: #ffffff;
+  background: rgba(30, 30, 30, 0.85);
+}
+
+.bank-card input {
+  margin-top: 4px;
+  accent-color: var(--accent-red);
+}
+
+.account-num {
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  margin: 4px 0;
+}
+
+.bank-info span {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.gift-subtitle {
+  font-size: 1rem;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+/* Footer */
+.footer-section {
+  margin-top: 24px;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.footer-photo {
+  position: relative;
+  width: 100%;
+  height: 460px;
+  overflow: hidden;
+  display: block;
+}
+
+.footer-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: grayscale(100%) brightness(0.6);
+}
+
+.footer-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.95), transparent);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  text-align: center;
+  padding: 32px 20px 100px;
+}
+
+.social-links {
+  display: flex;
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.social-links a {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+
+.social-links i { width: 16px; height: 16px; }
+
+.footer-overlay .created-by {
+  margin-top: 14px;
+  margin-bottom: 4px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.copyright {
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* ==================== FLOATING CONTROLS ==================== */
+.floating-controls {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  padding: 0 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 50;
+  pointer-events: none;
+}
+
+.left-controls, .lang-btn {
+  pointer-events: auto;
+}
+
+.left-controls {
+  display: flex;
+  gap: 10px;
+}
+
+.circle-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(20, 20, 20, 0.75);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-light);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.circle-btn i { width: 18px; height: 18px; }
+
+.lang-btn {
+  height: 42px;
+  background: rgba(15, 15, 15, 0.72);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  color: #ffffff;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.lang-btn i { width: 15px; height: 15px; }
+
+/* Navigation Drawer */
+.nav-drawer {
+  position: fixed;
+  bottom: 72px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  width: calc(100% - 40px);
+  max-width: 440px;
+  background: rgba(15, 15, 15, 0.95);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-light);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s ease;
+  z-index: 49;
+}
+
+.nav-drawer.open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.nav-drawer a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  padding: 6px 8px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+/* Lightbox Modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.92);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 20px;
+}
+
+.modal.show {
+  display: flex;
+}
+
+.modal img {
+  max-width: 100%;
+  max-height: 85vh;
+  border-radius: 12px;
+}
+
+/* Toast Notification */
+.toast {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-20px);
+  background: #ffffff;
+  color: #111111;
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s ease;
+  z-index: 200;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ==================== ANIMASI SEMUA TEKS & KALIMAT DARI BAWAH KE ATAS ==================== */
+.photo-card-full img,
+.profile-card img.focus-groom,
+.profile-card img.focus-bride {
+  animation: none !important;
+}
+
+.text-rise,
+.profile-card .text-rise {
+  opacity: 0 !important;
+  transform: translateY(45px) !important;
+  animation: none !important;
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  will-change: opacity, transform;
+}
+
+.text-rise.rise-active,
+.profile-card .text-rise.rise-active {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+/* ==================== PENYERAGAMAN & PENYESUAIAN TULISAN ACARA ==================== */
+#events .script-section-title,
+.event-block .script-event-title {
+  font-size: 2.85rem !important;
+  margin: 10px 0 12px !important;
+}
+
+#events .date-subtitle,
+.event-block .event-date {
+  font-family: var(--font-sans) !important;
+  font-size: 1.05rem !important;
+  line-height: 1.6 !important;
+  font-weight: 500 !important;
+  color: #ffffff !important;
+}
+
+.event-block .event-venue {
+  font-family: var(--font-sans) !important;
+  font-size: 1.18rem !important;
+  font-weight: 600 !important;
+  margin-top: 16px !important;
+}
+
+.event-block .event-address {
+  font-family: var(--font-sans) !important;
+  font-size: 0.96rem !important;
+  line-height: 1.6 !important;
+  font-weight: 300 !important;
+  color: rgba(255, 255, 255, 0.88) !important;
+  margin-top: 6px !important;
+}
+
+.event-block .btn-outline {
+  font-size: 0.95rem !important;
+  padding: 11px 28px !important;
+  margin-top: 18px !important;
+}
+
+/* ==================== KUTIPAN SURAH & AYAT DI KARTU FOTO ==================== */
+.top-quote {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 0 8px;
+}
+
+.quote-verse {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+}
+
+.quote-surah {
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+}
+
+.save-date-quote {
+  max-width: 360px;
+  margin: 16px auto 20px;
+  font-size: 0.92rem;
+  font-weight: 300;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.9);
+  font-style: italic;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+/* ==================== POSISI NAMA & TAGAR DI BAWAH FOTO ==================== */
+.bottom-couple-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.bottom-couple-title .script-title-card {
+  margin: 0 !important;
+  line-height: 1.15;
+}
+
+.bottom-couple-title .script-medium {
+  margin: 0 !important;
+  font-size: 1.55rem;
+  opacity: 0.95;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+}
+
+/* ==================== TAMPILAN SPLIT-SCREEN KHUSUS LAPTOP/DESKTOP ==================== */
+.desktop-left-banner {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  body {
+    display: flex;
+    justify-content: flex-end;
+    background-color: #0b0b0b;
+  }
+
+  /* Panel Foto Kiri (55% Layar) */
+  .desktop-left-banner {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 55%;
+    height: 100vh;
+    overflow: hidden;
+    z-index: 10;
+    border-right: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .desktop-banner-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    filter: brightness(0.68);
+  }
+
+  .desktop-banner-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.88) 0%,
+      rgba(0, 0, 0, 0.25) 55%,
+      rgba(0, 0, 0, 0.35) 100%
+    );
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 56px 52px;
+    color: #ffffff;
+    text-align: left;
+  }
+
+  .desktop-banner-overlay .banner-label {
+    font-size: 0.82rem;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.85);
+    margin: 0 0 8px;
+  }
+
+  .desktop-banner-overlay .banner-couple {
+    font-size: 4rem;
+    margin: 0 0 16px;
+    line-height: 1.1;
+  }
+
+  .desktop-banner-overlay .banner-quote {
+    max-width: 480px;
+    font-size: 0.96rem;
+    font-weight: 300;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.88);
+    margin: 0;
+  }
+
+  /* Kontainer Undangan Kanan (45% Layar) */
+  .mobile-wrapper {
+    width: 45% !important;
+    max-width: 45% !important;
+    margin-left: 55% !important;
+    margin-right: 0 !important;
+  }
+
+  /* Background Video & Slideshow Tetap Full di Area Kanan */
+  .bg-slideshow {
+    top: 0 !important;
+    left: 55% !important;
+    transform: none !important;
+    width: 45% !important;
+    max-width: none !important;
+    height: 100vh !important;
+  }
+
+  .bg-video-layer,
+  .bg-photo-layer,
+  .bg-video-overlay,
+  .bg-slide {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  .bg-video {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) scale(1.02) !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+  }
+
+  .bg-slideshow.scrolled .bg-video {
+    transform: translate(-50%, -50%) scale(1.1) !important;
+  }
+
+  /* Floating Controls & Drawer Tetap di Area Kanan */
+  .floating-controls {
+    left: 55% !important;
+    transform: none !important;
+    width: 45% !important;
+    max-width: none !important;
+  }
+
+  .nav-drawer {
+    left: 55% !important;
+    transform: translateY(20px) !important;
+    width: calc(45% - 40px) !important;
+    max-width: none !important;
+    margin-left: 20px !important;
+  }
+
+  .nav-drawer.open {
+    transform: translateY(0) !important;
+  }
+}
+
+/* ==================== PERBESAR TULISAN "THE WEDDING OF" DI COVER ==================== */
+.cover-top .script-subtitle {
+  font-size: 4rem !important; /* Sebelumnya 1.9rem */
+  font-weight: 600 !important;
+  letter-spacing: 0.5px;
+  line-height: 1.2;
+}
+
+/* ==================== RAPATKAN JARAK NAMA LENGKAP KE NAMA ORANG TUA ==================== */
+.profile-card .full-name {
+  font-size: 0.96rem !important;
+  font-weight: 600 !important;
+  margin-top: 2px !important;
+  margin-bottom: 0 !important; /* Hilangkan jarak bawah pada nama lengkap */
+  line-height: 1.25 !important;
+  color: #ffffff !important;
+}
+
+.profile-card .parents-name {
+  font-size: 0.68rem !important; /* Dikecilkan lagi agar kontras dengan judul nama lengkap */
+  font-weight: 300 !important;
+  line-height: 1.35 !important;
+  margin-top: 2px !important; /* Jarak sangat rapat tepat di bawah nama lengkap */
+  color: rgba(255, 255, 255, 0.72) !important;
+}
+
