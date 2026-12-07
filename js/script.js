@@ -6,6 +6,39 @@ if (typeof lucide !== 'undefined') {
   lucide.createIcons();
 }
 
+// Helper Notifikasi Toast (Mencegah error jika belum ada di HTML/JS)
+function showToast(message) {
+  let toast = document.getElementById('customToast');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.id = 'customToast';
+    Object.assign(toast.style, {
+      position: 'fixed',
+      bottom: '80px',
+      left: '50%',
+      transform: 'translateX(-50%)',
+      background: 'rgba(25, 25, 25, 0.92)',
+      color: '#fff',
+      padding: '10px 18px',
+      borderRadius: '50px',
+      fontSize: '0.82rem',
+      zIndex: '9999',
+      opacity: '0',
+      transition: 'opacity 0.3s ease',
+      pointerEvents: 'none',
+      textAlign: 'center',
+      maxWidth: '88vw'
+    });
+    document.body.appendChild(toast);
+  }
+  toast.textContent = message;
+  toast.style.opacity = '1';
+  clearTimeout(toast._hideTimer);
+  toast._hideTimer = setTimeout(() => {
+    toast.style.opacity = '0';
+  }, 2600);
+}
+
 // ==================== 1. MENU DRAWER & NAVIGASI ====================
 const navDrawer = document.getElementById('navDrawer');
 const menuToggleBtn = document.getElementById('menuToggleBtn');
@@ -45,15 +78,16 @@ if (guestParam) {
   });
 }
 
-// ==================== 3. BUKA UNDANGAN & MUSIK LATAR  ====================
+// ==================== 3. BUKA UNDANGAN & MUSIK LATAR (START DETIK 61) ====================
 const openBtn = document.getElementById('openInvitationBtn');
 const scrollHint = document.getElementById('scrollHint');
 const bgMusic = document.getElementById('bgMusic');
 const musicToggleBtn = document.getElementById('musicToggleBtn');
-const START_TIME = 61; // Mulai di detik ke-160 (02:40)
+const START_TIME = 61; // Mulai tepat di detik ke-61 (01:01)
 let isPlaying = false;
 let fadeInterval = null;
 let isStarting = false;
+let hasInitializedStart = false;
 
 function fadeInAudio(audio, targetVolume = 0.9, duration = 1500) {
   if (!audio) return;
@@ -81,17 +115,16 @@ function updateMusicIcon() {
   }
 }
 
-function seekToStartTime() {
+// Paksa lompat ke START_TIME (61) hanya jika durasi valid atau sudah bisa di-seek
+function applyStartTime() {
   if (!bgMusic) return;
-  // Pastikan hanya melompat ke 109 jika durasi lagu valid dan lebih panjang dari 109 detik
-  if (!isNaN(bgMusic.duration) && bgMusic.duration > START_TIME) {
-    bgMusic.currentTime = START_TIME;
-  } else if (isNaN(bgMusic.duration)) {
-    bgMusic.addEventListener('loadedmetadata', () => {
-      if (bgMusic.duration > START_TIME) {
-        bgMusic.currentTime = START_TIME;
-      }
-    }, { once: true });
+  const durationValid = isNaN(bgMusic.duration) || bgMusic.duration === Infinity || bgMusic.duration > START_TIME;
+  if (durationValid && Math.abs(bgMusic.currentTime - START_TIME) > 1.5) {
+    try {
+      bgMusic.currentTime = START_TIME;
+    } catch (e) {
+      // Abaikan jika stream belum siap, akan ditangani event 'playing'
+    }
   }
 }
 
@@ -99,9 +132,11 @@ function playFromStart() {
   if (!bgMusic || isPlaying || isStarting) return;
   isStarting = true;
 
-  // Atur posisi ke detik 109 terlebih dahulu jika metadata sudah siap
-  if (bgMusic.readyState >= 1 && bgMusic.currentTime < START_TIME - 1) {
-    seekToStartTime();
+  // Pastikan loop HTML tidak memutar ulang dari detik 0 saat lagu habis
+  bgMusic.loop = false;
+
+  if (!hasInitializedStart && bgMusic.readyState >= 1) {
+    applyStartTime();
   }
 
   const playPromise = bgMusic.play();
@@ -109,30 +144,47 @@ function playFromStart() {
     playPromise.then(() => {
       isStarting = false;
       isPlaying = true;
-      if (bgMusic.currentTime < START_TIME - 1) {
-        seekToStartTime();
+
+      if (!hasInitializedStart) {
+        applyStartTime();
+        hasInitializedStart = true;
       }
+
       fadeInAudio(bgMusic, 0.9, 1500);
       updateMusicIcon();
       document.removeEventListener('click', handleFirstInteraction);
       document.removeEventListener('touchstart', handleFirstInteraction);
-    }).catch((err) => {
+    }).catch(() => {
       isStarting = false;
       isPlaying = false;
       updateMusicIcon();
-      console.warn('Autoplay ditahan browser sampai ada interaksi user:', err);
     });
   } else {
     isStarting = false;
   }
 }
 
-// 1. Coba putar otomatis seketika saat link undangan dibuka
+// Jaga-jaga jika browser mereset currentTime ke 0 tepat saat event 'playing' dimulai pertama kali
+if (bgMusic) {
+  bgMusic.addEventListener('playing', () => {
+    if (bgMusic.currentTime < START_TIME - 1) {
+      applyStartTime();
+    }
+  });
+
+  // Ulangi dari detik ke-61 setiap kali lagu selesai
+  bgMusic.addEventListener('ended', () => {
+    bgMusic.currentTime = START_TIME;
+    bgMusic.play().catch(() => {});
+  });
+}
+
+// 1. Coba putar otomatis saat halaman selesai dimuat
 window.addEventListener('load', () => {
   playFromStart();
 });
 
-// 2. Jika browser memblokir suara awal, langsung putar pada klik/sentuhan pertama di mana saja
+// 2. Putar pada klik/sentuhan pertama di mana saja jika autoplay awal diblokir browser
 function handleFirstInteraction(e) {
   if (e.target.closest('#musicToggleBtn')) return;
   if (!isPlaying) {
@@ -142,15 +194,7 @@ function handleFirstInteraction(e) {
 document.addEventListener('click', handleFirstInteraction);
 document.addEventListener('touchstart', handleFirstInteraction, { passive: true });
 
-// 3. Ulangi dari detik ke-109 setiap kali lagu selesai
-if (bgMusic) {
-  bgMusic.addEventListener('ended', () => {
-    seekToStartTime();
-    bgMusic.play().catch(() => {});
-  });
-}
-
-// 4. Tombol "Buka Undangan"
+// 3. Tombol "Buka Undangan"
 if (openBtn) {
   openBtn.addEventListener('click', () => {
     document.body.classList.remove('locked');
@@ -168,7 +212,7 @@ if (openBtn) {
   });
 }
 
-// 5. Tombol Play / Pause melayang di pojok kiri bawah
+// 4. Tombol Play / Pause melayang di pojok kiri bawah
 if (musicToggleBtn) {
   musicToggleBtn.addEventListener('click', (e) => {
     e.stopPropagation();
@@ -180,8 +224,9 @@ if (musicToggleBtn) {
       isPlaying = false;
       updateMusicIcon();
     } else {
-      if (bgMusic.currentTime < START_TIME - 1) {
-        seekToStartTime();
+      if (!hasInitializedStart || bgMusic.currentTime < START_TIME - 1) {
+        applyStartTime();
+        hasInitializedStart = true;
       }
       bgMusic.play().then(() => {
         isPlaying = true;
@@ -194,7 +239,7 @@ if (musicToggleBtn) {
   });
 }
 
-// 6. Otomatis jeda saat tab ditutup / layar HP dikunci
+// 5. Otomatis jeda saat tab ditutup / layar HP dikunci
 document.addEventListener('visibilitychange', () => {
   if (!bgMusic) return;
   if (document.hidden) {
@@ -206,29 +251,27 @@ document.addEventListener('visibilitychange', () => {
 
 // ==================== 4. TRANSISI VIDEO COVER KE FOTO BLUR SAAT SCROLL ====================
 const bgVideo = document.getElementById('bgVideo');
+const bgSlideshow = document.getElementById('bgSlideshow');
 
-// Pastikan video langsung jalan & tidak pernah berhenti saat di-scroll atau berpindah tab
 if (bgVideo) {
   bgVideo.muted = true;
   bgVideo.loop = true;
   bgVideo.play().catch(() => {});
 
-  // Paksa play lagi jika browser sempat menjeda otomatis
   bgVideo.addEventListener('pause', () => {
     bgVideo.play().catch(() => {});
   });
 }
 
 window.addEventListener('scroll', () => {
-  if (!bgSlideshow) return;
-
-  if (window.scrollY > 40) {
-    bgSlideshow.classList.add('scrolled'); // Hanya menambah efek blur lewat CSS, video tetap jalan
-  } else {
-    bgSlideshow.classList.remove('scrolled'); // Kembali jernih saat di paling atas (Cover)
+  if (bgSlideshow) {
+    if (window.scrollY > 40) {
+      bgSlideshow.classList.add('scrolled');
+    } else {
+      bgSlideshow.classList.remove('scrolled');
+    }
   }
 
-  // Pastikan video tetap berputar selama halaman digulir
   if (bgVideo && bgVideo.paused) {
     bgVideo.play().catch(() => {});
   }
@@ -355,7 +398,6 @@ if (rsvpForm) {
     }
     const eventsText = selectedEvents.length > 0 ? selectedEvents.join(', ') : '-';
 
-    // Aman meskipun elemen passGuestCount dihapus/di-komen
     const passGuestCount = document.getElementById('passGuestCount');
     if (passGuestCount) passGuestCount.textContent = guests;
 
@@ -432,14 +474,11 @@ function fallbackCopyText(text) {
 const copyAccountBtn = document.getElementById('copyAccountBtn');
 if (copyAccountBtn) {
   copyAccountBtn.addEventListener('click', () => {
-    // Pastikan selalu mengambil nomor dari kartu yang sedang aktif
     const activeCard = document.querySelector('.bank-card.active');
     const accountToCopy = activeCard?.querySelector('.account-num')?.innerText.trim() || selectedAccount;
 
     const handleCopySuccess = () => {
-      if (typeof showToast === 'function') {
-        showToast(`Nomor rekening ${accountToCopy} berhasil disalin!`);
-      }
+      showToast(`Nomor rekening ${accountToCopy} berhasil disalin!`);
       const originalText = copyAccountBtn.innerText;
       copyAccountBtn.innerText = `Tersalin: ${accountToCopy}`;
       setTimeout(() => {
@@ -461,13 +500,10 @@ if (copyAccountBtn) {
   });
 }
 
-// Aman meskipun downloadPassBtn dihapus/di-komen
 const downloadPassBtn = document.getElementById('downloadPassBtn');
 if (downloadPassBtn) {
   downloadPassBtn.addEventListener('click', () => {
-    if (typeof showToast === 'function') {
-      showToast('Silakan tangkap layar (screenshot) Kartu Masuk ini untuk disimpan.');
-    }
+    showToast('Silakan tangkap layar (screenshot) Kartu Masuk ini untuk disimpan.');
   });
 }
 
@@ -488,7 +524,6 @@ function closeLightbox() {
 function openVideoModal() {
   window.open('https://youtube.com', '_blank');
 }
-
 
 // ==================== 8. TOGGLE BAHASA (ID <-> EN) STABIL BOLAK-BALIK ====================
 const langToggleBtn = document.getElementById('langToggleBtn');
@@ -684,7 +719,6 @@ if (carouselTrack && carouselDotsContainer) {
 
 // ==================== 10. ANIMASI SEMUA KATA & KALIMAT DARI BAWAH KE ATAS ====================
 (function initAllTextRise() {
-  // Targetkan seluruh teks, judul, kutipan, nama, jadwal, cerita, form, hingga footer
   const textSelectors = [
     '.cover-top p',
     '.cover-bottom > *',
@@ -717,11 +751,9 @@ if (carouselTrack && carouselDotsContainer) {
     '.footer-overlay > *'
   ];
 
-  // Kelompokkan per section agar urutan naiknya berirama dari atas ke bawah
   document.querySelectorAll('section, footer').forEach(section => {
     const items = section.querySelectorAll(textSelectors.join(', '));
     items.forEach((el, index) => {
-      // Lewati elemen di dalam kotak hadiah yang sedang tertutup
       if (el.closest('#giftContentWrapper')) return;
 
       el.classList.add('text-rise');
@@ -729,13 +761,11 @@ if (carouselTrack && carouselDotsContainer) {
     });
   });
 
-  // Pantau pergerakan layar dari awal sampai akhir
   const textObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add('rise-active');
       } else {
-        // Reset saat keluar layar agar bergerak naik lagi saat digulir ulang
         entry.target.classList.remove('rise-active');
       }
     });
@@ -746,7 +776,6 @@ if (carouselTrack && carouselDotsContainer) {
 
   document.querySelectorAll('.text-rise').forEach(el => textObserver.observe(el));
 
-  // Picu langsung teks di sampul (Cover) saat halaman pertama kali dibuka
   setTimeout(() => {
     document.querySelectorAll('#cover .text-rise').forEach(el => {
       el.classList.add('rise-active');
@@ -760,7 +789,6 @@ const toggleGiftText = document.getElementById('toggleGiftText');
 const giftContentWrapper = document.getElementById('giftContentWrapper');
 
 if (toggleGiftBtn && giftContentWrapper) {
-  // Hapus class animasi scroll pada elemen di dalam kotak hadiah agar tidak transparan
   giftContentWrapper.querySelectorAll('.reveal-up').forEach(el => {
     el.classList.remove('reveal-up');
   });
@@ -775,9 +803,7 @@ if (toggleGiftBtn && giftContentWrapper) {
 
 function copyDirectAccount(accountNum, btnElement) {
   const onSuccess = () => {
-    if (typeof showToast === 'function') {
-      showToast(`Nomor rekening ${accountNum} berhasil disalin!`);
-    }
+    showToast(`Nomor rekening ${accountNum} berhasil disalin!`);
     const originalHTML = btnElement.innerHTML;
     btnElement.innerText = 'Tersalin ✓';
     setTimeout(() => {
