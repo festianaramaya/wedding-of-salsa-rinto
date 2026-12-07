@@ -6,7 +6,7 @@ if (typeof lucide !== 'undefined') {
   lucide.createIcons();
 }
 
-// Helper Notifikasi Toast (Mencegah error jika belum ada di HTML/JS)
+// Helper Notifikasi Toast
 function showToast(message) {
   let toast = document.getElementById('customToast');
   if (!toast) {
@@ -78,34 +78,14 @@ if (guestParam) {
   });
 }
 
-// ==================== 3. BUKA UNDANGAN & MUSIK LATAR (START DETIK 61) ====================
+// ==================== 3. BUKA UNDANGAN & MUSIK LATAR (MOBILE FRIENDLY, START DETIK 61) ====================
 const openBtn = document.getElementById('openInvitationBtn');
 const scrollHint = document.getElementById('scrollHint');
 const bgMusic = document.getElementById('bgMusic');
 const musicToggleBtn = document.getElementById('musicToggleBtn');
 const START_TIME = 61; // Mulai tepat di detik ke-61 (01:01)
 let isPlaying = false;
-let fadeInterval = null;
-let isStarting = false;
-let hasInitializedStart = false;
-
-function fadeInAudio(audio, targetVolume = 0.9, duration = 1500) {
-  if (!audio) return;
-  clearInterval(fadeInterval);
-  audio.volume = 0.1;
-  const stepTime = 50;
-  const steps = duration / stepTime;
-  const volumeStep = (targetVolume - 0.1) / steps;
-
-  fadeInterval = setInterval(() => {
-    if (audio.volume + volumeStep < targetVolume) {
-      audio.volume = Math.min(audio.volume + volumeStep, targetVolume);
-    } else {
-      audio.volume = targetVolume;
-      clearInterval(fadeInterval);
-    }
-  }, stepTime);
-}
+let hasSeekedInitial = false;
 
 function updateMusicIcon() {
   if (!musicToggleBtn) return;
@@ -115,93 +95,74 @@ function updateMusicIcon() {
   }
 }
 
-// Paksa lompat ke START_TIME (61) hanya jika durasi valid atau sudah bisa di-seek
-function applyStartTime() {
+function seekToStartTime() {
   if (!bgMusic) return;
-  const durationValid = isNaN(bgMusic.duration) || bgMusic.duration === Infinity || bgMusic.duration > START_TIME;
-  if (durationValid && Math.abs(bgMusic.currentTime - START_TIME) > 1.5) {
-    try {
+  try {
+    if (Math.abs(bgMusic.currentTime - START_TIME) > 1.5) {
       bgMusic.currentTime = START_TIME;
-    } catch (e) {
-      // Abaikan jika stream belum siap, akan ditangani event 'playing'
     }
+    hasSeekedInitial = true;
+  } catch (e) {
+    // Akan dicoba ulang saat event 'playing' / 'canplay'
   }
 }
 
-function playFromStart() {
-  if (!bgMusic || isPlaying || isStarting) return;
-  isStarting = true;
+// Fungsi sinkron khusus mobile agar tidak diblokir Safari iOS & Chrome Android
+function triggerMobileAudio() {
+  if (!bgMusic || isPlaying) return;
 
-  // Pastikan loop HTML tidak memutar ulang dari detik 0 saat lagu habis
   bgMusic.loop = false;
+  bgMusic.muted = false;
+  bgMusic.volume = 0.9;
 
-  if (!hasInitializedStart && bgMusic.readyState >= 1) {
-    applyStartTime();
+  if (!hasSeekedInitial && bgMusic.readyState >= 1) {
+    seekToStartTime();
   }
 
   const playPromise = bgMusic.play();
   if (playPromise !== undefined) {
     playPromise.then(() => {
-      isStarting = false;
       isPlaying = true;
-
-      if (!hasInitializedStart) {
-        applyStartTime();
-        hasInitializedStart = true;
+      if (!hasSeekedInitial) {
+        seekToStartTime();
       }
-
-      fadeInAudio(bgMusic, 0.9, 1500);
       updateMusicIcon();
-      document.removeEventListener('click', handleFirstInteraction);
-      document.removeEventListener('touchstart', handleFirstInteraction);
     }).catch(() => {
-      isStarting = false;
       isPlaying = false;
       updateMusicIcon();
     });
-  } else {
-    isStarting = false;
   }
 }
 
-// Jaga-jaga jika browser mereset currentTime ke 0 tepat saat event 'playing' dimulai pertama kali
 if (bgMusic) {
-  bgMusic.addEventListener('playing', () => {
-    if (bgMusic.currentTime < START_TIME - 1) {
-      applyStartTime();
+  bgMusic.addEventListener('loadedmetadata', () => {
+    if (!hasSeekedInitial && bgMusic.duration > START_TIME) {
+      seekToStartTime();
     }
   });
 
-  // Ulangi dari detik ke-61 setiap kali lagu selesai
+  // Pastikan jika browser mereset ke detik 0 saat mulai playing, langsung lompat ke detik 61
+  bgMusic.addEventListener('playing', () => {
+    if (bgMusic.currentTime < START_TIME - 1) {
+      seekToStartTime();
+    }
+  });
+
+  // Ulangi dari detik 61 setiap kali lagu selesai
   bgMusic.addEventListener('ended', () => {
     bgMusic.currentTime = START_TIME;
     bgMusic.play().catch(() => {});
   });
 }
 
-// 1. Coba putar otomatis saat halaman selesai dimuat
-window.addEventListener('load', () => {
-  playFromStart();
-});
-
-// 2. Putar pada klik/sentuhan pertama di mana saja jika autoplay awal diblokir browser
-function handleFirstInteraction(e) {
-  if (e.target.closest('#musicToggleBtn')) return;
-  if (!isPlaying) {
-    playFromStart();
-  }
-}
-document.addEventListener('click', handleFirstInteraction);
-document.addEventListener('touchstart', handleFirstInteraction, { passive: true });
-
-// 3. Tombol "Buka Undangan"
+// 1. Tombol "Buka Undangan"
 if (openBtn) {
   openBtn.addEventListener('click', () => {
     document.body.classList.remove('locked');
     openBtn.classList.add('hidden');
     if (scrollHint) scrollHint.classList.remove('hidden');
 
-    playFromStart();
+    triggerMobileAudio();
 
     setTimeout(() => {
       const contentSection = document.getElementById('invitationContent');
@@ -212,34 +173,41 @@ if (openBtn) {
   });
 }
 
-// 4. Tombol Play / Pause melayang di pojok kiri bawah
+// 2. Sentuhan/klik pertama di mana saja jika pengguna menekan luar tombol Buka Undangan
+document.addEventListener('click', (e) => {
+  if (e.target.closest('#musicToggleBtn') || e.target.closest('#openInvitationBtn')) return;
+  if (!isPlaying) {
+    triggerMobileAudio();
+  }
+});
+
+// 3. Tombol Play / Pause melayang di pojok kiri bawah
 if (musicToggleBtn) {
   musicToggleBtn.addEventListener('click', (e) => {
     e.stopPropagation();
     if (!bgMusic) return;
 
     if (isPlaying) {
-      clearInterval(fadeInterval);
       bgMusic.pause();
       isPlaying = false;
       updateMusicIcon();
     } else {
-      if (!hasInitializedStart || bgMusic.currentTime < START_TIME - 1) {
-        applyStartTime();
-        hasInitializedStart = true;
+      bgMusic.muted = false;
+      bgMusic.volume = 0.9;
+      if (!hasSeekedInitial || bgMusic.currentTime < START_TIME - 1) {
+        seekToStartTime();
       }
       bgMusic.play().then(() => {
         isPlaying = true;
-        bgMusic.volume = 0.9;
         updateMusicIcon();
-      }).catch((err) => {
-        console.error('Gagal memutar audio:', err);
+      }).catch(() => {
+        showToast('Ketuk sekali lagi untuk memutar musik');
       });
     }
   });
 }
 
-// 5. Otomatis jeda saat tab ditutup / layar HP dikunci
+// 4. Jeda otomatis saat tab ditutup / layar HP dikunci
 document.addEventListener('visibilitychange', () => {
   if (!bgMusic) return;
   if (document.hidden) {
@@ -249,7 +217,7 @@ document.addEventListener('visibilitychange', () => {
   }
 });
 
-// ==================== 4. TRANSISI VIDEO COVER KE FOTO BLUR SAAT SCROLL ====================
+// ==================== 4. TRANSISI VIDEO COVER KE BLUR SAAT SCROLL ====================
 const bgVideo = document.getElementById('bgVideo');
 const bgSlideshow = document.getElementById('bgSlideshow');
 
@@ -312,7 +280,7 @@ updateCountdown();
 const saveDateBtn = document.getElementById('saveDateBtn');
 if (saveDateBtn) {
   saveDateBtn.addEventListener('click', () => {
-    const gCalUrl = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Pernikahan+Rinto+%26+Salsa&dates=20261220T020000Z/20261220T150000Z&details=Kami+mengundang+Anda+untuk+hadir+di+acara+pernikahan+kami!&location=Gereja+GKPI+Simpang+Rimbo,+Jambi';
+    const gCalUrl = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=Pernikahan+Rinto+%26+Salsa&dates=20261220T020000Z/20261220T150000Z&details=Kami+mengundang+Anda+untuk+hadir+di+acara+pernikahan+kami!&location=Jl.+Mawar+1+No+2+Desa+Jatipasar,+Trowulan,+Mojokerto';
     window.open(gCalUrl, '_blank');
   });
 }
@@ -385,7 +353,8 @@ if (rsvpForm) {
 
     const name = document.getElementById('rsvpName').value.trim();
     const attendance = document.querySelector('input[name="attendance"]:checked').value;
-    const guests = document.getElementById('guestCount').value;
+    const guestSelect = document.getElementById('guestCount');
+    const guests = guestSelect ? guestSelect.value : '1';
     const message = rsvpMessage.value.trim();
 
     let selectedEvents = [];
@@ -447,18 +416,6 @@ function escapeHTML(str) {
 }
 
 // ==================== 7. SALIN NOMOR REKENING & GALERI ====================
-let selectedAccount = '1234567890';
-
-function selectBank(accountNum, element) {
-  selectedAccount = accountNum;
-  document.querySelectorAll('.bank-card').forEach(card => card.classList.remove('active'));
-  if (element) {
-    element.classList.add('active');
-    const radio = element.querySelector('input[type="radio"]');
-    if (radio) radio.checked = true;
-  }
-}
-
 function fallbackCopyText(text) {
   const textarea = document.createElement('textarea');
   textarea.value = text;
@@ -469,42 +426,6 @@ function fallbackCopyText(text) {
   textarea.setSelectionRange(0, 99999);
   document.execCommand('copy');
   document.body.removeChild(textarea);
-}
-
-const copyAccountBtn = document.getElementById('copyAccountBtn');
-if (copyAccountBtn) {
-  copyAccountBtn.addEventListener('click', () => {
-    const activeCard = document.querySelector('.bank-card.active');
-    const accountToCopy = activeCard?.querySelector('.account-num')?.innerText.trim() || selectedAccount;
-
-    const handleCopySuccess = () => {
-      showToast(`Nomor rekening ${accountToCopy} berhasil disalin!`);
-      const originalText = copyAccountBtn.innerText;
-      copyAccountBtn.innerText = `Tersalin: ${accountToCopy}`;
-      setTimeout(() => {
-        copyAccountBtn.innerText = originalText;
-      }, 2000);
-    };
-
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(accountToCopy)
-        .then(handleCopySuccess)
-        .catch(() => {
-          fallbackCopyText(accountToCopy);
-          handleCopySuccess();
-        });
-    } else {
-      fallbackCopyText(accountToCopy);
-      handleCopySuccess();
-    }
-  });
-}
-
-const downloadPassBtn = document.getElementById('downloadPassBtn');
-if (downloadPassBtn) {
-  downloadPassBtn.addEventListener('click', () => {
-    showToast('Silakan tangkap layar (screenshot) Kartu Masuk ini untuk disimpan.');
-  });
 }
 
 function openLightbox(src) {
@@ -521,74 +442,63 @@ function closeLightbox() {
   if (modal) modal.classList.remove('show');
 }
 
-function openVideoModal() {
-  window.open('https://youtube.com', '_blank');
-}
-
-// ==================== 8. TOGGLE BAHASA (ID <-> EN) STABIL BOLAK-BALIK ====================
+// ==================== 8. TOGGLE BAHASA (ID <-> EN) LENGKAP ====================
 const langToggleBtn = document.getElementById('langToggleBtn');
 const langText = document.getElementById('langText');
 let currentLang = 'ID';
 const originalIndonesianMap = new WeakMap();
 
 const translations = [
-  ['Doa dan restu Anda adalah hadiah terindah bagi kami. Namun, apabila Anda berkenan memberikan tanda kasih, silakan klik tombol di bawah ini.', 'Your love and blessings are the greatest gift. However, should you wish to honor us with a token of love, please click the button below.'],
-  ['Doa dan restu Anda adalah hadiah terindah bagi kami. Namun, apabila Anda berkenan memberikan tanda kasih, kami menyediakan informasi rekening berikut.', 'Your love and blessings are the greatest gift. However, should you wish to honor us with a token of love, we provide our details below.'],
+  ['“Dari sekian banyak waktu yang terus berjalan, hari ini adalah detik yang paling kami nantikan untuk memulai selamanya bersama.”', '“Out of all the time that keeps moving forward, today is the moment we have awaited the most to begin our forever together.”'],
+  ['"Kehadiran serta doa restu Anda merupakan kado terindah dalam memulai lembaran baru kami. Namun, apabila memberi merupakan ungkapan tanda kasih, Anda dapat mengirimkannya melalui tautan di bawah ini."', '"Your presence and blessings are the greatest gift as we begin our new chapter. However, should you wish to give a token of love, you may send it through the details below."'],
+  ['"Merupakan suatu kebahagiaan bagi kami apabila Anda berkenan hadir dan memberikan doa restu di hari istimewa ini."', '"It would be our greatest joy if you could attend and bestow your prayers and blessings on this special day."'],
+  ['Dengan keyakinan yang telah tumbuh, kami memutuskan untuk melangkah menuju masa depan yang sama. Disaksikan keluarga besar dalam suasana haru dan penuh kebahagiaan, menjadi awal dari perjalanan baru yang ingin kami lalui bersama', 'With the certainty that has grown between us, we decided to step forward into a shared future. Witnessed by our beloved families in an atmosphere of emotion and joy, marking the beginning of a new journey we wish to walk together.'],
+  ['Di antara banyak hal yang belum pasti, kami memilih untuk saling meyakinkan dan menetapkan hati. Bukan sekadar tentang bersama, tetapi tentang dua orang yang bersedia saling menjaga dan memperjuangkan.', 'Amidst many uncertainties, we chose to reassure one another and set our hearts. It is not merely about being together, but about two people willing to protect and fight for each other.'],
+  ['Berada di tempat kerja yang sama memberi kami kesempatan untuk saling mengenal lebih dekat. Dari, hal-hal sederhana, perlahan tumbuh rasa nyaman yang menjadi awal dari cerita kami.', 'Being in the same workplace gave us the chance to get to know each other more closely. From simple moments, a sense of comfort slowly grew, becoming the start of our story.'],
+  ['Berawal dari sebuah ketidaksengajaan, kami dipertemukan tanpa pernah tahu ke mana pertemuan ini akan membawa kami. Siapa sangka, seseorang yang awalnya hanya hadir sebagai kebetulan kelak menjadi bagian penting dalam hidup kami.', 'It began with an unexpected encounter; we were brought together without knowing where it would lead us. Who would have thought that someone who first appeared by chance would become such an essential part of our lives.'],
+  ['“Dan segala sesuatu Kami jadikan berpasang-pasangan, supaya kamu mengingat kebesaran Allah.”', '“And of all things We created two mates; perhaps you will remember the greatness of Allah.”'],
   ['Jika Anda ingin mengirimkan hadiah fisik, mohon konfirmasi terlebih dahulu dengan menghubungi kontak berikut', "If you'd like to send a physical gift, please let us know beforehand by reaching out to this contact"],
-  ['Kehadiran dan doa restu Anda sangat berarti bagi kami', 'Your presence and prayers mean the world to us'],
+  ['Dua hati, satu tujuan, dan sebuah janji', 'Two hearts, one purpose, and a promise'],
+  ['untuk berjalan bersama selamanya.', 'to walk together forever.'],
   ['Ucapan dari Sahabat & Keluarga Terkasih', 'Wishes from Beloved Friends & Family'],
   ['Konfirmasi Kehadiran & Kirim Ucapan', 'Confirm RSVP & Send Wishes'],
   ['Konfirmasi Kehadiran & Ucapan', 'RSVP & Wishes'],
-  ['perjalanan kita baru saja dimulai.”', "we're only getting started.”"],
-  ['“Dua hati, satu cerita, dan', '“Two hearts, one story, and'],
   ['Gulir ke bawah untuk menjelajahi', 'Scroll to explore'],
   ['Ucapan Hangat & Doa Restu Anda', 'Your Warm Wishes & Prayers'],
   ['Setiap cinta memiliki awal...', 'Every love has a beginning...'],
-  ['akan melangsungkan pernikahan', 'are getting married'],
-  ['kami akan mengikat janji suci', "we're tying the knot"],
-  ['dan Anda termasuk dalam', "and you're on the"],
+  ['Sebuah Awal yang Tak Terduga (2023)', 'An Unexpected Beginning (2023)'],
+  ['Awal Sebuah Kedekatan (2024)', 'The Start of Closeness (2024)'],
+  ['Memilih untuk Bersama (2025)', 'Choosing to Be Together (2025)'],
+  ['Kisah Kami Selamanya (2026)', 'Our Story Forever (2026)'],
+  ['Kisah kami Selamanya', 'Our Story Forever'],
+  ['Cerita dalam bingkai', 'Stories in Frames'],
+  ['Konfirmasi & Ucapan', 'RSVP & Wishes'],
   ['Maaf, Berhalangan Hadir', 'Regretfully Not Attend'],
-  ['Dengan cinta & kehangatan', 'With love & warmth'],
   ['Hadir dengan Sukacita', 'Joyfully Attend'],
   ['Apakah Anda akan hadir?', 'Will you attend?'],
+  ['Nama Lengkap Anda', 'Your Full Name'],
+  ['Tamu Undangan', 'Invited Guest'],
   ['Minggu, 20 Desember 2026', 'Sunday, December 20, 2026'],
   ['Rumah Mempelai Wanita', "The Bride's Residence"],
   ['Rumah Mempelai Pria', "The Groom's Residence"],
-  ['Salin Nomor Rekening', 'Copy Account Number'],
+  ['Putra dari Alm. Bapak', 'The Son of the Late Mr.'],
+  ['Putri dari Bapak', 'The Daughter of Mr.'],
+  ['Putra dari Bapak', 'The Son of Mr.'],
+  ['Mempelai Wanita', 'The Bride'],
+  ['Mempelai Pria', 'The Groom'],
+  ['& Ibu', '& Mrs.'],
   ['Tutup Tanda Kasih', 'Hide Gift Details'],
   ['Kirim Tanda Kasih', 'Send a Gift'],
   ['Kirim Hadiah Fisik', 'Send Physical Gift'],
   ['Hadiah Pernikahan', 'Wedding Gift'],
-  ['Nama Lengkap Anda', 'Your Full Name'],
-  ['Pemberkatan Nikah', 'Holy Matrimony'],
-  ['Resepsi Pernikahan', 'Wedding Reception'],
-  ['Mempelai Wanita', 'The Bride'],
-  ['Mempelai Pria', 'The Groom'],
-  ['Putra dari Bapak', 'The Son of Mr.'],
-  ['Putri dari Bapak', 'The Daughter of Mr.'],
-  ['Putri dari St.', 'The Daughter of St.'],
-  ['SIMPAN TANGGAL', 'SAVE THE DATE'],
   ['Simpan Tanggal', 'Save the Date'],
   ['Buka Undangan', 'Open Invitation'],
-  ['Jumlah Tamu', 'Number of Guests'],
-  ['Tamu Undangan', 'Invited Guest'],
-  ['Daftar Tamu', 'Guest List'],
-  ['Upacara Adat', 'Cultural Ceremony'],
-  ['Galeri Kami', 'Our Gallery'],
-  ['Kisah Kami', 'Ours Became'],
-  ['Masih Ragu', 'Still Deciding'],
-  ['Kepada Yth.,', 'Dear,'],
   ['Lihat Peta', 'View Maps'],
-  ['Selamanya', 'Forever'],
   ['Resepsi', 'Reception'],
   ['Sampul', 'Cover'],
   ['Acara', 'Events'],
   ['Galeri', 'Gallery'],
-  ['1 Orang', '1 Guest'],
-  ['2 Orang', '2 Guests'],
-  ['3 Orang', '3 Guests'],
-  ['4 Orang', '4 Guests'],
-  ['& Ibu', '& Mrs.'],
+  ['Salin', 'Copy'],
   ['Hai,', 'Hi,'],
   ['hari', 'days'],
   ['jam', 'hours'],
@@ -796,16 +706,22 @@ if (toggleGiftBtn && giftContentWrapper) {
   toggleGiftBtn.addEventListener('click', () => {
     const isOpen = giftContentWrapper.classList.toggle('open');
     if (toggleGiftText) {
-      toggleGiftText.textContent = isOpen ? 'Tutup Tanda Kasih' : 'Kirim Tanda Kasih';
+      if (currentLang === 'EN') {
+        toggleGiftText.textContent = isOpen ? 'Hide Gift Details' : 'Send a Gift';
+      } else {
+        toggleGiftText.textContent = isOpen ? 'Tutup Tanda Kasih' : 'Kirim Tanda Kasih';
+      }
     }
   });
 }
 
 function copyDirectAccount(accountNum, btnElement) {
   const onSuccess = () => {
-    showToast(`Nomor rekening ${accountNum} berhasil disalin!`);
+    showToast(currentLang === 'EN'
+      ? `Account number ${accountNum} copied!`
+      : `Nomor rekening ${accountNum} berhasil disalin!`);
     const originalHTML = btnElement.innerHTML;
-    btnElement.innerText = 'Tersalin ✓';
+    btnElement.innerText = currentLang === 'EN' ? 'Copied ✓' : 'Tersalin ✓';
     setTimeout(() => {
       btnElement.innerHTML = originalHTML;
       if (typeof lucide !== 'undefined') lucide.createIcons();
