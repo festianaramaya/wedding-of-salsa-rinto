@@ -1,15 +1,3 @@
-/* ==================== LOAD FONT THE SEASONS ONLINE ==================== */
-/* @import url('https://fonts.cdnfonts.com/css/the-seasons'); */
-
-/* Terapkan pada tulisan "Hai, Tamu Undangan" */
-/* .script-heading {
-  font-family: 'The Seasons', serif !important;
-  font-weight: 400 !important;
-  font-size: 2.2rem !important;
-  letter-spacing: 0.5px;
-  line-height: 1.2 !important;
-}  */
-
 /* ==================== VARIABLES & RESET ==================== */
 :root {
   --bg-dark: #0c0c0c;
@@ -269,7 +257,7 @@ body.locked {
   width: 100%;
 }
 
-/* ==================== COVER SECTION (FIX LAYAR HP) ==================== */
+/* ==================== COVER SECTION ==================== */
 .cover-section {
   min-height: 100vh;
   min-height: 100dvh;
@@ -323,9 +311,9 @@ body.locked {
 .photo-card-full {
   position: relative;
   width: 100%;
-  aspect-ratio: 9 / 15.5; /* Sedikit lebih panjang dari 9/14, tetap proporsional */
+  aspect-ratio: 9 / 15.5;
   height: auto;
-  max-height: 86vh; /* Naik sedikit dari 82vh agar lebih jenjang di HP */
+  max-height: 86vh;
   border-radius: 20px;
   overflow: hidden;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
@@ -624,31 +612,92 @@ body.locked {
   border-radius: 999px;
 }
 
-/* Story Timeline */
+/* Story Timeline (Modern Vertical Line + Glass Cards) */
 .story-timeline {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 22px;
+  padding-left: 26px;
+}
+
+/* Garis Vertikal Penghubung */
+.story-timeline::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 10px;
+  bottom: 10px;
+  width: 1.5px;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.15),
+    rgba(255, 255, 255, 0.65) 20%,
+    rgba(255, 255, 255, 0.65) 80%,
+    rgba(255, 255, 255, 0.15)
+  );
 }
 
 .story-item {
-  max-width: 88%;
-}
-
-.story-item.left {
-  align-self: flex-start;
+  position: relative;
+  max-width: 100%;
+  background: rgba(18, 18, 18, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 16px;
+  padding: 18px 18px 20px;
   text-align: left;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  transition: transform 0.3s ease, border-color 0.3s ease;
 }
 
-.story-item.right {
-  align-self: flex-end;
-  text-align: right;
+.story-item:hover {
+  border-color: rgba(255, 255, 255, 0.6);
+  transform: translateY(-2px);
+}
+
+/* Titik Bulat di Garis Timeline */
+.story-item::before {
+  content: '';
+  position: absolute;
+  left: -24px;
+  top: 22px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2.5px solid #141414;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35);
+}
+
+/* Badge Tahun */
+.story-year-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  padding: 3px 11px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.story-item .script-story-title {
+  font-family: var(--font-script);
+  font-size: 1.95rem;
+  line-height: 1.15;
+  margin-bottom: 8px;
+  color: #ffffff;
 }
 
 .story-item p {
-  font-size: 0.86rem;
-  line-height: 1.6;
-  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.85rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.86);
+  font-weight: 300;
 }
 
 /* RSVP Form */
@@ -926,17 +975,17 @@ body.locked {
   color: rgba(255, 255, 255, 0.5);
 }
 
-/* ==================== FLOATING CONTROLS ==================== */
+/* ==================== FLOATING CONTROLS (KANAN BAWAH, MENYAMPING KANAN KE KIRI) ==================== */
 .floating-controls {
   position: fixed;
-  bottom: 20px;
+  bottom: 24px;
   left: 50%;
   transform: translateX(-50%);
   width: 100%;
   max-width: 480px;
-  padding: 0 20px;
+  padding: 0 18px;
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
   z-index: 50;
   pointer-events: none;
@@ -948,6 +997,8 @@ body.locked {
 
 .left-controls {
   display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
   gap: 10px;
 }
 
@@ -968,12 +1019,12 @@ body.locked {
 .circle-btn i { width: 18px; height: 18px; }
 
 .lang-btn {
-  height: 42px;
+  height: 40px;
   background: rgba(15, 15, 15, 0.72);
   backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.55);
   color: #ffffff;
-  padding: 0 14px;
+  padding: 0 13px;
   border-radius: 999px;
   font-size: 0.85rem;
   font-weight: 500;
@@ -985,14 +1036,14 @@ body.locked {
 
 .lang-btn i { width: 15px; height: 15px; }
 
-/* Navigation Drawer */
+/* Navigation Drawer (Muncul di Atas Tombol Kanan) */
 .nav-drawer {
   position: fixed;
-  bottom: 72px;
+  bottom: 76px;
   left: 50%;
-  transform: translateX(-50%) translateY(20px);
-  width: calc(100% - 40px);
-  max-width: 440px;
+  transform: translateX(-50%) translateY(16px);
+  width: calc(100% - 36px);
+  max-width: 444px;
   background: rgba(15, 15, 15, 0.95);
   backdrop-filter: blur(12px);
   border: 1px solid var(--border-light);
@@ -1001,6 +1052,7 @@ body.locked {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  text-align: right;
   opacity: 0;
   pointer-events: none;
   transition: all 0.3s ease;
@@ -1301,20 +1353,25 @@ body.locked {
     transform: translate(-50%, -50%) scale(1.1) !important;
   }
 
-  /* Floating Controls & Drawer Tetap di Area Kanan */
+  /* Floating Controls & Drawer Tetap di Pojok Kanan Bawah Area Undangan */
   .floating-controls {
-    left: 55% !important;
+    left: auto !important;
+    right: 24px !important;
+    bottom: 24px !important;
     transform: none !important;
-    width: 45% !important;
+    width: auto !important;
     max-width: none !important;
+    padding: 0 !important;
   }
 
   .nav-drawer {
-    left: 55% !important;
-    transform: translateY(20px) !important;
-    width: calc(45% - 40px) !important;
+    left: auto !important;
+    right: 24px !important;
+    bottom: 76px !important;
+    transform: translateY(16px) !important;
+    width: 240px !important;
     max-width: none !important;
-    margin-left: 20px !important;
+    margin-left: 0 !important;
   }
 
   .nav-drawer.open {
@@ -1324,7 +1381,7 @@ body.locked {
 
 /* ==================== PERBESAR TULISAN "THE WEDDING OF" DI COVER ==================== */
 .cover-top .script-subtitle {
-  font-size: 4rem !important; /* Sebelumnya 1.9rem */
+  font-size: 4rem !important;
   font-weight: 600 !important;
   letter-spacing: 0.5px;
   line-height: 1.2;
@@ -1335,16 +1392,35 @@ body.locked {
   font-size: 0.96rem !important;
   font-weight: 600 !important;
   margin-top: 2px !important;
-  margin-bottom: 0 !important; /* Hilangkan jarak bawah pada nama lengkap */
+  margin-bottom: 0 !important;
   line-height: 1.25 !important;
   color: #ffffff !important;
 }
 
 .profile-card .parents-name {
-  font-size: 0.68rem !important; /* Dikecilkan lagi agar kontras dengan judul nama lengkap */
+  font-size: 0.68rem !important;
   font-weight: 300 !important;
   line-height: 1.35 !important;
-  margin-top: 2px !important; /* Jarak sangat rapat tepat di bawah nama lengkap */
+  margin-top: 2px !important;
   color: rgba(255, 255, 255, 0.72) !important;
+}
+
+/* ==================== TOMBOL SCROLL TO TOP ==================== */
+.scroll-top-btn {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.scroll-top-btn:hover {
+  background: rgba(255, 255, 255, 0.9);
+  color: #111111;
+  transform: translateY(-2px);
+}
+
+.scroll-top-btn:hover {
+  background: rgba(255, 255, 255, 0.9);
+  color: #111111;
 }
 

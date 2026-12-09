@@ -449,6 +449,10 @@ let currentLang = 'ID';
 const originalIndonesianMap = new WeakMap();
 
 const translations = [
+  ['Sebuah Awal yang Tak Terduga', 'An Unexpected Beginning'],
+  ['Awal Sebuah Kedekatan', 'The Start of Closeness'],
+  ['Memilih untuk Bersama', 'Choosing to Be Together'],
+  ['Kisah Kami Selamanya', 'Our Story Forever'],
   ['“Dari sekian banyak waktu yang terus berjalan, hari ini adalah detik yang paling kami nantikan untuk memulai selamanya bersama.”', '“Out of all the time that keeps moving forward, today is the moment we have awaited the most to begin our forever together.”'],
   ['"Kehadiran serta doa restu Anda merupakan kado terindah dalam memulai lembaran baru kami. Namun, apabila memberi merupakan ungkapan tanda kasih, Anda dapat mengirimkannya melalui tautan di bawah ini."', '"Your presence and blessings are the greatest gift as we begin our new chapter. However, should you wish to give a token of love, you may send it through the details below."'],
   ['"Merupakan suatu kebahagiaan bagi kami apabila Anda berkenan hadir dan memberikan doa restu di hari istimewa ini."', '"It would be our greatest joy if you could attend and bestow your prayers and blessings on this special day."'],
@@ -739,4 +743,31 @@ function copyDirectAccount(accountNum, btnElement) {
     fallbackCopyText(accountNum);
     onSuccess();
   }
+}
+
+// ==================== 12. TOMBOL SCROLL KE ATAS (BACK TO TOP) ====================
+const scrollTopBtn = document.getElementById('scrollTopBtn');
+
+if (scrollTopBtn) {
+  if (typeof lucide !== 'undefined') {
+    lucide.createIcons({ nodes: [scrollTopBtn] });
+  }
+
+  const toggleScrollTopBtn = () => {
+    const currentScroll = window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
+    if (currentScroll > 150) {
+      scrollTopBtn.classList.add('show');
+    } else {
+      scrollTopBtn.classList.remove('show');
+    }
+  };
+
+  window.addEventListener('scroll', toggleScrollTopBtn, { passive: true });
+  toggleScrollTopBtn();
+
+  scrollTopBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    document.documentElement.scrollTo({ top: 0, behavior: 'smooth' });
+  });
 }
